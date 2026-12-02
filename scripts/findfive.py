@@ -7,10 +7,15 @@ f=open("/home/s/projects/cv-practice/data/metadata/wsu-lynx.json")
 data=json.load(f)
 for i in data:
     print(i)
-print(data["categories"])
+print(data["images"][:3])
+print(data["categories"][:3])
+print(data["annotations"][:3])
+print(data["info"])
+
 camera_number_species={}
 path=''
 for i in data["annotations"]:
+    cat_id=i["category_id"]
     path=i["id"]
     cat_id=str(i["category_id"])
     dir=re.search(".*/(.*)/.*",path)
@@ -39,7 +44,7 @@ camera_species_sorted = dict(sorted(camera_species.items(), key=operator.itemget
 # for i in camera_species_sorted:
 #     print(i, camera_species_sorted[i])
 
-to_download=list(camera_species_sorted.keys())[:5]
+# to_download=list(camera_species_sorted.keys())[:5]
 
 # print(to_download)
 
